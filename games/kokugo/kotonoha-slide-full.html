@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="game:paid" content="利用コード">
+<meta name="game:subject" content="国語">
+<meta name="game:unit" content="難しい言葉の意味">
+<meta name="game:grade" content="小4〜">
+<meta name="game:players" content="1人">
+<meta name="description" content="スライドパズル「ことのはスライド」の 有料版。無料版の 10ステージに 18ステージを 足した 全28ステージ・130語。人がら・気持ち・たいどを 表す言葉、「役不足」「水入らず」などの 言い回しと、ぜんぶ まぜこぜの ふくしゅうが あそべる。">
+<title>ことのはスライド 全28ステージ</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&display=swap">
+<style>
+  :root{--bg:#eaf1ec;--ink:#1f3340;--sub:#5a6b70;--card:#fcfdfb;--line:#b9cbc0;--cell:#cddcd2;--board:#a9c0b2;
+    --main:#1f6b5c;--accent:#c8452f;--gold:#d99a1c;--w:#fff;--m:#cfe4fb;--e:#ffe6b8;--s:#f3d3ea}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;min-height:100%}
+  body{background:var(--bg);color:var(--ink);overscroll-behavior:none;display:flex;justify-content:center;-webkit-text-size-adjust:100%;
+    font-family:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN","BIZ UDPGothic","Yu Gothic","Meiryo",sans-serif}
+  button{font-family:inherit;color:inherit;cursor:pointer}
+  #app{width:100%;max-width:480px;padding:10px 12px 28px;display:flex;flex-direction:column}
+  header{display:flex;align-items:center;gap:8px;min-height:40px}
+  h1{font-size:18px;margin:0;flex:1;letter-spacing:.04em}
+  .ib{border:1.5px solid var(--line);background:var(--card);border-radius:999px;height:38px;min-width:38px;padding:0 11px;font-size:14px}
+  .hide{display:none!important}
+  ruby rt{font-size:.52em;font-weight:500}
+  .bk{display:inline-block;min-width:2.6em;border-bottom:2px solid var(--accent);color:var(--accent);text-align:center;line-height:1.1}
+  .hl{color:var(--accent);font-weight:800;border-bottom:3px solid #f3b8a9}
+  .lead{font-size:14px;line-height:1.7;color:var(--sub);margin:4px 2px 10px}
+  .how{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:10px 14px;font-size:13.5px;line-height:1.8;margin-bottom:12px}
+  .how b{color:var(--accent)}
+  .rank{display:flex;align-items:center;gap:10px;background:var(--main);color:#fff;border:none;border-radius:14px;padding:10px 14px;margin-bottom:12px;width:100%;text-align:left}
+  .rank b{font-size:16px;display:block}.rank small{font-size:12px;opacity:.9}.rank .r{flex:1}.rank .go{font-size:13px;font-weight:800;white-space:nowrap}
+  .list{display:flex;flex-direction:column;gap:9px}
+  .sb{display:flex;align-items:center;gap:10px;text-align:left;width:100%;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:11px 12px;box-shadow:0 3px 0 var(--line)}
+  .sb:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}
+  .sb .n{width:32px;height:32px;border-radius:50%;background:var(--main);color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;flex:none}
+  .sb .t{flex:1;min-width:0;font-weight:800;font-size:15px}
+  .sb .t small{display:block;font-weight:500;font-size:11.5px;color:var(--sub);margin-top:2px;line-height:1.45}
+  .sb .st{color:var(--gold);font-size:14px;text-align:right;white-space:nowrap}
+  .st i,.stars i{font-style:normal;color:#cfd8d2}
+  .st small{display:block;font-size:11px;color:var(--sub)}
+  .sb.weak{border-color:var(--accent)}.sb.weak .n{background:var(--accent)}
+
+  .tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+  .tabs button{border:1.5px solid var(--line);background:var(--card);border-radius:11px;min-height:46px;font-size:13px;font-weight:800;padding:3px 2px}
+  .tabs button small{display:block;font-size:11px;font-weight:500}
+  .tabs button.on{background:var(--main);border-color:var(--main);color:#fff}
+
+  a.sb{color:#66757a;text-decoration:none;background:#e3eae5}a.sb .n{background:#93a49b}
+  .paid{display:block;text-align:center;border-radius:12px;padding:11px 12px;margin-top:14px;font-weight:800;font-size:15px;text-decoration:none;color:var(--ink);background:#fff3c9;border:2px solid #c98f12}
+  .paid small{display:block;font-weight:500;font-size:12px}
+
+  .panel{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:14px;margin-top:6px}
+  .prog{display:flex;gap:4px;margin:2px 0 10px}.prog i{flex:1;height:7px;border-radius:9px;background:#d9e3dc}.prog i.on{background:var(--gold)}.prog i.ng{background:var(--accent)}
+  .sub{font-size:13px;color:var(--sub);margin:0 0 6px}
+  .ic{font-size:44px;text-align:center;line-height:1.2}
+  .sc{font-size:17px;line-height:1.95;margin:6px 0 10px;font-weight:500}
+  .ask{font-size:14.5px;font-weight:800;margin:0 0 8px}
+  .cho{display:grid;gap:9px}.cho.two{grid-template-columns:1fr 1fr}
+  .cho button{min-height:54px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font-size:15px;font-weight:800;padding:6px 8px;box-shadow:0 3px 0 var(--line);line-height:1.4}
+  .cho button.ok{background:#bfe8c6;border-color:#2f8a4c}.cho button.ng{background:#f6c1b6;border-color:var(--accent)}
+  .cho button:disabled{box-shadow:none;color:inherit}
+  .exp{margin-top:12px;border-radius:12px;background:#eef5f0;padding:10px 12px;font-size:14px;line-height:1.75}
+  .exp .h{font-weight:800;font-size:15px}.exp .nt{display:block;margin-top:4px;color:#8a3a20;font-size:13px}
+  .btn{height:48px;border-radius:999px;border:1.5px solid var(--main);background:var(--card);font-size:15px;font-weight:800;flex:1;padding:0 10px}
+  .btn.main{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 3px 0 #8f2c1b}
+  .btn.sm{height:40px;font-size:13px;border-color:var(--line)}
+  .btn.glow{animation:glow 1s infinite;border-color:var(--accent)}
+  .row{display:flex;gap:8px;margin-top:12px}
+
+  .hud{display:flex;align-items:center;gap:8px;margin:2px 2px 6px;font-size:13.5px;font-weight:800}
+  .hud .a{flex:1}.hud b{font-size:20px}
+  .legend{display:flex;gap:5px;margin:0 0 7px;font-size:11.5px;font-weight:800}
+  .legend span{flex:1;text-align:center;border-radius:7px;padding:2px 0;border:1px solid rgba(0,0,0,.08)}
+  .words{display:flex;gap:4px;margin:0 0 7px}.words i{flex:1;height:9px;border-radius:9px;background:#d2ddd6}.words i.on{background:var(--gold)}
+  .bw{position:relative}
+  #board{position:relative;width:100%;aspect-ratio:1/1;background:var(--board);border-radius:14px;touch-action:none;user-select:none;-webkit-user-select:none}
+  #board.shake{animation:shake .25s}
+  .bg{position:absolute;inset:0;display:grid;grid-template:repeat(4,1fr)/repeat(4,1fr)}.bg i{margin:3px;border-radius:10px;background:var(--cell)}
+  .tile{position:absolute;left:0;top:0;width:25%;height:25%;padding:3px;transition:transform .12s ease-out;z-index:2}
+  .face{width:100%;height:100%;border-radius:10px;background:var(--w);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-weight:800;line-height:1.22;padding:2px 1px;overflow:hidden;box-shadow:0 2px 0 rgba(30,60,45,.28)}
+  .face span{display:inline-block;max-width:100%;overflow-wrap:anywhere}
+  .face .bk{min-width:1.9em;border-bottom-width:1.5px;display:inline-block}
+  .k-m .face{background:var(--m)}.k-e .face{background:var(--e)}.k-s .face{background:var(--s)}
+  .face .pp{font-size:11px;letter-spacing:2px;margin-top:3px;line-height:1}.face .pp i{font-style:normal;opacity:.3}
+  .tile.mg .face{color:#fff;background:var(--c)}
+  .tile.new .face{animation:app .18s ease-out}.tile.pop .face{animation:pop .22s ease-out}
+  .tile.hint .face{outline:3px solid var(--accent);outline-offset:-3px}
+  .tile.done{z-index:5}.tile.done .face{animation:done .55s ease-in forwards}
+  #chain{position:absolute;left:0;right:0;top:38%;text-align:center;pointer-events:none;z-index:9}
+  #chain div{display:inline-block;background:var(--accent);color:#fff;font-weight:800;font-size:24px;padding:6px 20px;border-radius:999px;animation:up .85s forwards}
+  .got{margin-top:9px;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:8px 12px;min-height:88px;font-size:13.5px;line-height:1.6}
+  .got .nm{display:inline-block;color:#fff;font-weight:800;border-radius:999px;padding:0 10px;margin-right:5px}
+  .got small{display:block;color:var(--sub);font-size:12.5px}
+  .stars{font-size:36px;letter-spacing:4px;color:var(--gold);text-align:center}
+  .c{text-align:center}.big{font-size:22px;font-weight:800;text-align:center}
+  .zg{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+  .zd{position:sticky;top:0;z-index:20;max-height:48vh;overflow:auto;box-shadow:0 4px 12px rgba(30,60,45,.25)}
+  .zh{grid-column:1/-1;font-size:13px;color:var(--main);margin-top:6px}
+  .zg button{min-height:52px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font-weight:800;font-size:13px;padding:4px}
+  .zg button.no{background:#dde6e0;color:#5a6b70;font-weight:500}.zg button.ms{border-color:var(--gold);background:#fff6df}
+  #btnTest{margin:12px auto 0;background:#7a4fd0;color:#fff;border:none;border-radius:999px;padding:9px 16px;font-size:13px}
+  @keyframes app{from{transform:scale(.3);opacity:0}}
+  @keyframes pop{0%{transform:scale(.7)}60%{transform:scale(1.12)}}
+  @keyframes done{25%{transform:scale(1.3)}to{transform:scale(1.6);opacity:0}}
+  @keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+  @keyframes up{0%{transform:scale(.4);opacity:0}20%,70%{transform:scale(1.05);opacity:1}to{transform:translateY(-24px);opacity:0}}
+  @keyframes glow{50%{background:#ffe3d9}}
+  button:focus-visible{outline:3px solid #2b6fd0;outline-offset:2px}
+  @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important}}
+</style>
+<script>/* 🛠 テストボタンは テストサイトでだけ出す（本番では出ない） */(function(){var h=location.hostname;if(/(^|\.)manabi-games-test\.pages\.dev$/.test(h)||/-(test|dev)\.pages\.dev$/.test(h)||h==='localhost'||h==='127.0.0.1'||location.protocol==='file:')return;var s=document.createElement('style');s.textContent='#btnTest{display:none!important}';document.head.appendChild(s);})();</script>
+</head>
+<body>
+<div id="app">
+  <header><button class="ib hide" id="back">← もどる</button><h1>ことのはスライド</h1><button class="ib" id="snd" aria-label="音の入り切り">🔊</button></header>
+  <main id="view"></main>
+</div>
+<script>
+/* ===== 言葉のデータ（文は すべて オリジナル） =====
+ w 言葉 / f つなげた タイルに出す 短い形 / m いみ / e 例文（＿に 言葉）/ s にた言葉
+ full くわしい 意味 / ic 場面の絵 / sc 出会いの文（【】が その言葉）/ ok・ng 出会いの 2たく
+ q おさらいの文 / a 正解の形 / x まちがいの えらび / n 注意  ｛漢字|よみ｝は ふりがな */
+/*DATA-START*/
+var W = [
+// 1 時の 言葉
+{id:"orishimo",w:"おりしも",m:"ちょうど その時",e:"＿ その日は 祭りだった",s:"時も 時",full:"ちょうどその時。あることが起きた時に、もう一つのことが重なるようすを表す。",ic:"🗻",sc:"山のてっぺんに着いた。【おりしも】、雲が切れて富士山が見えた。",ok:"ちょうど その時",ng:"しばらく たってから",q:"駅のホームに着いた。＿、待っていた電車が入ってきた。",a:"おりしも",x:["てんで","もっぱら","あながち"]},
+{id:"tasogare",w:"たそがれ",m:"夕方の うす暗い ころ",e:"＿の 町に 灯が ともる",s:"夕ぐれ",full:"日がしずんだあとの、うす暗いころ。暗くて顔が分からず「{誰|た}そ{彼|かれ}（あれはだれ）」とたずねたことから、といわれる。",ic:"🌆",sc:"【たそがれ】の公園に、もう子どものすがたはなく、街灯がぽつんとついた。",ok:"夕方の うす暗い ころ",ng:"朝の 明るくなる ころ",q:"西の空がまだ少し赤い。＿の道を、家へ急いだ。",a:"たそがれ",x:["明け方","真昼","たけなわ"],n:"さかりをすぎて、おとろえるころのたとえにも使う。"},
+{id:"takenawa",w:"たけなわ",m:"いちばん さかんな 時",e:"春 ＿、花は 満開だ",s:"まっさかり",full:"行事や季節が、いちばんさかんな時。",ic:"🍁",sc:"秋【たけなわ】。山はどこを見ても、赤や黄色でいっぱいだ。",ok:"いちばん さかんな 時",ng:"もう 終わった あと",q:"運動会も＿となり、応えんの声はますます大きくなった。",a:"たけなわ",x:["たそがれ","あらまし","なごり"],n:"「{宴|えん}もたけなわ」は、{宴会|えんかい}がもり上がっている最中のこと。"},
+{id:"niwakani",w:"にわかに",m:"急に。とつぜん",e:"空が ＿ くもる",s:"だしぬけに",full:"物事が急に起こるようす。「にわか雨」の「にわか」と同じ。",ic:"⛈️",sc:"さっきまで晴れていたのに、【にわかに】黒い雲が広がった。",ok:"急に",ng:"少しずつ ゆっくり",q:"＿教室がさわがしくなった。まどからハチが飛びこんできたのだ。",a:"にわかに",x:["かねて","おもむろに","もっぱら"],n:"「にわかには信じられない」は「すぐには信じられない」の意味。"},
+{id:"kanete",w:"かねて",m:"前から。前もって",e:"＿からの 約束",s:"以前から",full:"前もって。以前からずっと。",ic:"🔭",sc:"【かねて】から行きたかった科学館に、ついに連れて行ってもらった。",ok:"前から",ng:"さっき 急に",q:"＿うわさに聞いていた大きな{滝|たき}を、今日はじめて見た。",a:"かねて",x:["にわかに","おもむろに","よもや"]},
+{id:"taezu",w:"たえず",m:"いつも とぎれずに",e:"川の 水が ＿ 流れる",s:"ひっきりなしに",full:"とぎれることなく、ずっと続くようす。",ic:"🏞️",sc:"その店の前には、【たえず】お客さんの行列ができている。",ok:"とぎれずに いつも",ng:"ときどき",q:"母は、入院した祖母のことを＿気にかけている。",a:"たえず",x:["ひとしきり","てんで","よもや"]},
+// 2 ようすの 言葉
+{id:"atakamo",w:"あたかも",m:"まるで （〜のようだ）",e:"＿ 夢の ようだ",s:"さながら",full:"まるで。「あたかも〜のようだ」の形で、にているものにたとえる。",ic:"🌸",sc:"サクラの花びらがまい、【あたかも】雪がふっているようだった。",ok:"まるで",ng:"もしかすると",q:"弟は、＿自分が見てきたかのように、うちゅうの話をする。",a:"あたかも",x:["あながち","おりしも","てんで"]},
+{id:"omomuroni",w:"おもむろに",m:"ゆっくりと。 落ち着いて",e:"おじいさんが ＿ 話し出す",s:"ゆったりと",full:"落ち着いて、ゆっくりと動き始めるようす。",ic:"♟️",sc:"名人はじっと目を{閉|と}じていたが、【おもむろに】手をのばし、こまを進めた。",ok:"ゆっくりと 落ち着いて",ng:"とつぜん すばやく",q:"校長先生は会場をゆっくり見回してから、＿話し始めた。",a:"おもむろに",x:["たえず", "てんで", "よもや"],n:"「急に」とまちがえる人がとても多い言葉。漢字は「{徐|おもむろ}に」。「{徐行|じょこう}（ゆっくり進む）」の徐だよ。"},
+{id:"mijirogi",w:"みじろぎ",m:"体を 少し 動かす こと",e:"＿も せずに 聞く",s:"身動き",full:"体をちょっと動かすこと。「みじろぎもしない」の形でよく使う。",ic:"🫣",sc:"見つからないように、おし入れの中で【みじろぎ】もせずにかくれていた。",ok:"体を 少し 動かす こと",ng:"大きな 声を 出す こと",q:"シカは＿ひとつせず、じっとこちらを見つめていた。",a:"みじろぎ",x:["たたずまい","きびす","なごり"]},
+{id:"tatazumai",w:"たたずまい",m:"見た 感じの すがた",e:"古い お寺の 静かな ＿",s:"ふんいき",full:"建物・人・景色などの、そこにあるすがたや、かもし出すふんいき。",ic:"🏛️",sc:"木にかこまれた古い図書館は、落ち着いた【たたずまい】をしていた。",ok:"すがたや ふんいき",ng:"建てられた 年",q:"その武士の静かな＿から、ただ者ではないと分かった。",a:"たたずまい",x:["ひより","いわれ","あらまし"]},
+{id:"temochi",w:"{手持|ても}ち{無沙汰|ぶさた}",f:"手持ち ぶさた",m:"する ことが なく こまる",e:"待つ 間 ＿で あくびが 出た",s:"たいくつ",full:"することがなくて、間がもたないようす。",ic:"⌚",sc:"友だちがおくれて、【{手持|ても}ち{無沙汰|ぶさた}】に何度も時計を見た。",ok:"する ことが なくて 間が もたない",ng:"いそがしくて 目が 回る",q:"手伝うことがなくなり、＿で台所のすみに立っていた。",a:"手持ちぶさた",x:["案の定","ぬか喜び","みじろぎ"]},
+{id:"anbai",w:"あんばい",m:"ものごとの ぐあい",e:"塩の ＿が ちょうど いい",s:"かげん・調子",full:"ものごとのぐあいや調子。もとは料理の味かげんのこと。漢字は「{塩梅|あんばい}」で、昔の味つけの基本だった塩と{梅酢|うめず}からきた字。",ic:"🍲",sc:"みそしるを味見して、【あんばい】を見ながら、みそを少し足した。",ok:"味などの ぐあい",ng:"ねだん",q:"いい＿に風がふいてきて、たこがするすると空に上がった。",a:"あんばい",x:["きびす","いわれ","なごり"]},
+// 3 気持ちの 言葉
+{id:"omohayui",w:"おもはゆい",m:"てれくさい",e:"花たばを もらい うれしくて ＿",s:"はずかしい",full:"てれくさい。きまりが悪い。相手の顔がまぶしく感じられるような気持ち。",ic:"😳",sc:"みんなの前で作文をほめられ、【おもはゆい】気持ちで下を向いた。",ok:"てれくさい",ng:"くやしい",q:"大きなはく手でむかえられ、うれしいけれど、なんだか＿。",a:"おもはゆい",x:["ままならない", "うらめしい", "まぎらわしい"]},
+{id:"mamanaranai",w:"ままならない",m:"思いどおりに ならない",e:"いそがしくて 遊びも ＿",s:"うまく いかない",full:"思うとおりにならない。",ic:"🩼",sc:"足をけがして、歩くことも【ままならない】。",ok:"思うように できない",ng:"しては いけない",q:"強い風で、かさをさすことも＿。",a:"ままならない",x:["おもはゆい","いぶかしい","さしつかえない"]},
+{id:"susamu",w:"すさむ",m:"心や くらしが あれる",e:"争い 続きで 心が ＿",s:"とげとげしく なる",full:"気持ちやくらしに、ゆとりやうるおいがなくなり、あれる。",ic:"🥀",sc:"けんかばかりの毎日で、かれの心は【すさんで】いった。",ok:"あれて とげとげしく なる",ng:"おだやかに なる",q:"心が＿いた少年は、人のやさしさにふれて、少しずつ、らんぼうをしなくなった。",a:"すさんで",x:["はずんで","なごんで","すんで"]},
+{id:"akke",w:"あっけにとられる",f:"あっけに とられる",m:"おどろいて ぽかんと する",e:"見事な 手品に ＿",s:"ぼうぜんと する",full:"思いがけないことにおどろき、ぽかんとする。",ic:"😮",sc:"とつぜんのことに【あっけにとられて】、だれも声が出なかった。",ok:"おどろいて ぽかんと して",ng:"はらを 立てて",q:"犬がパンをくわえて走り去り、ぼくは＿見送るだけだった。",a:"あっけにとられて",x:["おもはゆくて", "心がすさんで", "ぬか喜びして"]},
+{id:"nukayorokobi",w:"ぬか喜び",m:"当てが 外れた 喜び",e:"当たりくじは 見まちがいで ＿",s:"つかの間の 喜び",full:"喜んだあとで当てが外れ、がっかりすること。",ic:"😞",sc:"中止だと思って喜んだら、テストは予定どおり。とんだ【ぬか喜び】だった。",ok:"あとで がっかりする 喜び",ng:"心の 底からの 喜び",q:"合格の電話は人ちがいだった。＿に終わり、がっくりした。",a:"ぬか喜び",x:["たけなわ","みじろぎ","おもかげ"]},
+{id:"ibukashii",w:"いぶかしい",m:"あやしく 思われる",e:"夜中に 明かりとは ＿",s:"うたがわしい",full:"へんだ、あやしいと思われる。わけが分からず、うたがわしい。",ic:"🤨",sc:"るすのはずの家に明かりがついている。どうも【いぶかしい】。",ok:"あやしく 思われる",ng:"うれしく 思われる",q:"毎日来るネコが今日は来ない。＿思って、外を見に行った。",a:"いぶかしく",x:["おもはゆく","ほこらしく","なつかしく"]},
+// 4 人や ものの 言葉
+{id:"katawara",w:"かたわら",m:"そば。わき",e:"母の ＿で ねむる",s:"すぐ 近く",full:"①そば。わき。②「〜するかたわら」の形で、おもなことをしながら、その合間に別のこともする（会社で働くかたわら、小説を書く）。",ic:"👩‍👧",sc:"転んで泣く妹の【かたわら】に、母がそっとしゃがんだ。",ok:"すぐ そば",ng:"ずっと 遠く",q:"祖父の＿には、いつも白い犬がすわっている。",a:"かたわら",x:["きびす","なごり","おもかげ"]},
+{id:"omokage",w:"おもかげ",m:"思い出させる 顔や すがた",e:"目を とじると うかぶ 友の ＿",s:"思い出の すがた",full:"心にうかぶ顔やすがた。また、昔やだれかを思い出させるようす。",ic:"👵",sc:"久しぶりに会った先生の笑顔に、昔の【おもかげ】が残っていた。",ok:"昔を 思い出させる ようす",ng:"人に 言えない ひみつ",q:"いとこの顔には、写真で見た{若|わか}いころの祖父の＿がある。",a:"おもかげ",x:["きびす","ひより","すべ"]},
+{id:"nagori",w:"なごり",m:"すぎた あとに 残る もの",e:"祭りの ＿の ちょうちん",s:"{余韻|よいん}",full:"物事がすぎたあとに残る、けはいやえいきょう。別れをおしむ気持ちにも使う（なごりおしい）。",ic:"☃️",sc:"校庭のすみに、雪合戦の【なごり】の雪玉が転がっていた。",ok:"すぎた あとに 残る もの",ng:"これから 始まる しるし",q:"駅のホームで友と＿をおしみ、手をふって別れた。",a:"なごり",x:["すべ","きびす","ひより"]},
+{id:"kibisu",w:"きびす",m:"足の かかと",e:"＿を 返して もどる",s:"くびす",full:"足のかかと。「きびすを返す」で「向きを変えて引き返す」の意味。",ic:"👣",sc:"わすれものに気づき、【きびす】を返して家へ走った。",ok:"（〜を返す で）引き返す",ng:"（〜を返す で）返事を する",q:"番犬にほえられて、どろぼうは＿を返してにげ去った。",a:"きびす",x:["てのひら","なごり","おもかげ"],n:"「てのひらを返す」は、態度を急に変えること。まちがえやすいよ。"},
+{id:"hiyori",w:"ひより",m:"天気。よい 天気",e:"海は 静かで よい ＿だ",s:"空もよう",full:"天気。とくに、おだやかに晴れたよい天気。漢字は「{日和|ひより}」。",ic:"⛵",sc:"空は晴れ、風もおだやか。よい【ひより】にめぐまれて、船が出た。",ok:"おだやかな よい 天気",ng:"親切な 人",q:"朝から雲ひとつない。今日はまさに遠足＿だ。",a:"びより",x:["なごり","たそがれ","いわれ"],n:"「遠足」などの言葉のすぐ後につくと「びより」と読む。「小春びより」は春ではなく、秋の終わりから冬の初めの{暖|あたた}かい日のこと。"},
+{id:"sube",w:"すべ",m:"方法。手だて",e:"なす ＿が ない",s:"やり方",full:"どうにかするための方法。手だて。「なすすべがない」は、どうしようもないこと。",ic:"🚉",sc:"最終電車が出てしまい、家に帰る【すべ】がなくなった。",ok:"方法",ng:"お金",q:"地図も電話もなく、今いる場所を知る＿がなかった。",a:"すべ",x:["きびす","なごり","ひより"]},
+// 5 なりゆきの 言葉
+{id:"annojou",w:"{案|あん}の{定|じょう}",f:"案の定",m:"思った とおり",e:"寒いと 思ったら ＿ 雪だ",s:"やっぱり",full:"思っていたとおり。悪い予想が当たった時に使うことが多い。",ic:"🥱",sc:"ゆうべおそくまで起きていた弟は、【{案|あん}の{定|じょう}】ねぼうした。",ok:"思った とおり",ng:"思いがけなく",q:"あやしい雲だと思っていたら、＿どしゃぶりになった。",a:"案の定",x:["よもや","いたずらに","あながち"]},
+{id:"ageku",w:"あげくのはて",f:"あげくの はて",m:"いろいろ あって さいごに",e:"けんかの ＿に 泣き出した",s:"とどの つまり",full:"いろいろあった、その最後には。よくない結果になった時に使うことが多い。",ic:"🏪",sc:"さんざん待たされ、【あげくのはて】に「今日は休みです」と言われた。",ok:"いろいろ あった さいごに",ng:"いちばん はじめに",q:"道をまちがえ、電車を乗りこし、＿にさいふまで落とした。",a:"あげくのはて",x:["手始め","かたわら","たけなわ"],n:"「あげく」は、{連歌|れんが}の最後の句「{挙句|あげく}」からきた言葉。"},
+{id:"amatsusae",w:"あまつさえ",m:"その上 悪い ことに",e:"かぜを引き、＿ 足も くじいた",s:"おまけに",full:"そればかりか、その上に。ふつう、悪いことが重なる時に使う。",ic:"🌨️",sc:"山道で日がくれ、【あまつさえ】雪までふり出した。",ok:"そればかりか、その 上に",ng:"それでも なんとか",q:"かれは約束の時間におくれ、＿あやまりもしなかった。",a:"あまつさえ",x:["おりしも","かねて","たんねんに"]},
+{id:"itazurani",w:"いたずらに",m:"むだに",e:"ただ ＿ 時が すぎて いった",s:"むなしく",full:"むだに。役に立たないのに、むやみに。",ic:"⏳",sc:"言い争うばかりで、【いたずらに】一日が終わってしまった。",ok:"むだに",ng:"楽しく ふざけて",q:"さわいでも、＿体力をなくすだけだ。静かに助けを待とう。",a:"いたずらに",x:["おもむろに","かねて","よもや"],n:"ふざける「いたずら」とは別の意味。漢字は「{徒|いたずら}に」。「{徒労|とろう}（むだな苦労）」の徒だよ。"},
+{id:"tomosureba",w:"ともすれば",m:"とかく そう なりがち",e:"ひとりだと ＿ なまけがちだ",s:"ややも すると",full:"どうかすると、そうなりやすい。よくないことに使うことが多い。",ic:"🎮",sc:"一人で勉強していると、【ともすれば】ゲームに手がのびそうになる。",ok:"うっかりすると、つい",ng:"どんな 時でも 必ず",q:"なれてくると、＿注意が足りなくなるものだ。",a:"ともすれば",x:["よもや","あまつさえ","あたかも"]},
+{id:"yomoya",w:"よもや",m:"いくら なんでも （〜ない）",e:"＿ 負けるとは 思わない",s:"まさか",full:"まさか。いくらなんでも。あとに「〜ないだろう」「〜とは思わない」などが来ることが多い。",ic:"🏆",sc:"【よもや】{優勝|ゆうしょう}できるとは、だれも思っていなかった。",ok:"まさか",ng:"もちろん きっと",q:"＿雪はふるまいと、手ぶくろも持たずに出かけた。",a:"よもや",x:["ともすれば","あたかも","案の定"]},
+// 6 ていどの 言葉
+{id:"anagachi",w:"あながち",m:"必ずしも （〜ない）",e:"＿ うそとは いえない",s:"いちがいに",full:"必ずしも。あとに「〜ない」が来て、「まったくそうだとは言い切れない」と少しみとめる言い方。",ic:"🗺️",sc:"遠回りしたことは、【あながち】むだではなかった。よい景色が見られた。",ok:"（〜ない で）全部が そうとは いえない",ng:"（〜ない で）ぜったいに そうだ",q:"雨がふったのだから、＿かれだけが悪いとはいえない。",a:"あながち",x:["いささか","ひとしきり","たんねんに"]},
+{id:"isasaka",w:"いささか",m:"ほんの 少し",e:"この 荷物は ＿ 重い",s:"ちょっと",full:"少し。わずか。「いささかも〜ない」は「少しも〜ない」。",ic:"😅",sc:"自信満々だったので、負けた時は【いささか】はずかしかった。",ok:"少し",ng:"まったく （〜ない）",q:"兄のおさがりのコートは、弟には＿大きいようだ。",a:"いささか",x:["あながち","もっぱら","ひとしきり"]},
+{id:"tende",w:"てんで",m:"まるっきり （〜ない）",e:"＿ 話に ならない",s:"まったく",full:"まるっきり。はじめから全然。あとに「〜ない」や「だめだ」などが来る。",ic:"🥋",sc:"兄にうで{相撲|ずもう}をいどんだが、【てんで】歯が立たなかった。",ok:"まるっきり",ng:"ほんの 少しだけ",q:"サッカーは得意だが、水泳は＿だめだ。",a:"てんで",x:["もっぱら","ひとしきり","たんねんに"]},
+{id:"moppara",w:"もっぱら",m:"そればかり。主に",e:"弟の 話は ＿ 虫の こと",s:"ひたすら",full:"ほかのことはせず、そればかり。主に。",ic:"🍞",sc:"朝食は【もっぱら】パンで、ご飯はめったに食べない。",ok:"ほとんど そればかり",ng:"たまに",q:"平日はいそがしいので、本を読むのは＿週末だ。",a:"もっぱら",x:["いささか","ひとしきり","てんで"]},
+{id:"tannenni",w:"たんねんに",m:"心を こめて ていねいに",e:"{一針|ひとはり}ずつ ＿ ぬう",s:"念入りに",full:"細かいところまで心をこめて、ていねいに。",ic:"🪡",sc:"祖母は、古い着物のほつれを【たんねんに】直した。",ok:"ていねいに 心を こめて",ng:"おおざっぱに 早く",q:"職人は、{一枚一枚|いちまいいちまい}の皿を＿みがき上げた。",a:"たんねんに",x:["いたずらに","にわかに","よもや"]},
+{id:"hitoshikiri",w:"ひとしきり",m:"ある間 さかんに 続く",e:"＿ ふって 雨が やんだ",s:"しばらくの 間",full:"しばらくの間、さかんに続くようす。",ic:"👶",sc:"赤ちゃんは【ひとしきり】泣くと、すやすやねむった。",ok:"しばらくの 間 さかんに",ng:"{一晩中|ひとばんじゅう} 休まずに",q:"セミが＿鳴いたあと、林は急に静かになった。",a:"ひとしきり",x:["もっぱら","あながち","てんで"]},
+// 7 話の 言葉
+{id:"aramashi",w:"あらまし",m:"だいたいの 内容",e:"事件の ＿を 手短に 話す",s:"あらすじ",full:"物事のだいたいのようす。おおよその内容。",ic:"📋",sc:"時間がないので、計画の【あらまし】だけを伝えた。",ok:"だいたいの 内容",ng:"細かい 点の すべて",q:"一時間かけて見た{映画|えいが}の＿を、三十秒で友だちに話した。",a:"あらまし",x:["きびす","たたずまい","みじろぎ"]},
+{id:"iware",w:"いわれ",m:"理由。{由来|ゆらい}",e:"町の 名の ＿を 調べる",s:"わけ",full:"そうなった理由。昔から伝わる{由来|ゆらい}。「いわれのない」は「正当な理由がない」。",ic:"⛩️",sc:"このお祭りには、五百年前から伝わる【いわれ】がある。",ok:"昔から 伝わる わけ",ng:"きびしい きまり",q:"＿もなく悪口を言われ、かれはおこった。",a:"いわれ",x:["きびす","あんばい","たけなわ"]},
+{id:"tsubusani",w:"つぶさに",m:"細かく くわしく",e:"すみずみまで ＿ 調べる",s:"くわしく もれなく",full:"細かいところまで、くわしく。もれなくすべて。",ic:"🔍",sc:"{刑事|けいじ}は、現場のようすを【つぶさに】調べた。",ok:"細かく くわしく",ng:"ざっと 大まかに",q:"旅で見聞きしたことを、＿ノートに書き記した。",a:"つぶさに",x:["あながち", "よもや", "にわかに"]},
+{id:"onozuto",w:"おのずと",m:"ひとりでに そう なる",e:"続ければ ＿ 上達する",s:"自然に",full:"自然に。ひとりでに。「おのずから」も同じ。",ic:"🌱",sc:"毎日読んでいれば、言葉は【おのずと】身につく。",ok:"自然に",ng:"むりやりに",q:"くり返し歌っているうちに、＿{歌詞|かし}を覚えてしまった。",a:"おのずと",x:["いたずらに","さしずめ","あながち"]},
+{id:"sashizume",w:"さしずめ",m:"今の ところ まず",e:"＿ この パンで がまんしよう",s:"さしあたり",full:"①さしあたり。今のところ。②つまり。結局のところ（足の速さで選ぶなら、さしずめ兄の出番だ）。",ic:"🏕️",sc:"くわしいことは明日考えよう。【さしずめ】今夜とまる所をさがそう。",ok:"さしあたって まず",ng:"何年も たってから",q:"助っ人が来るまでは、＿ぼくが受付をするしかない。",a:"さしずめ",x:["てんで","あたかも","つぶさに"]},
+{id:"tashinameru",w:"たしなめる",m:"おだやかに 注意する",e:"弟の いたずらを ＿",s:"やんわり しかる",full:"よくない点を、おだやかに注意する。",ic:"🤫",sc:"電車で大声を出す弟を、母は静かに【たしなめた】。",ok:"よくない 点を 注意した",ng:"ほめて はげました",q:"友だちの悪口を言うと、「やめなさい」と祖父に＿。",a:"たしなめられた",x:["ねぎらわれた","うらやまれた","もてなされた"]}
+
+];
+var ST = [
+ {id:"s1",t:"時の 言葉",lv:"やさしい",r:[0,6],act:3},{id:"s2",t:"ようすの 言葉",lv:"やさしい",r:[6,12],act:3},
+ {id:"s3",t:"気持ちの 言葉",lv:"やさしい",r:[12,18],act:3},{id:"s4",t:"人や ものの 言葉",lv:"ふつう",r:[18,24],act:3},
+ {id:"s5",t:"なりゆきの 言葉",lv:"ふつう",r:[24,30],act:4},{id:"s6",t:"ていどの 言葉",lv:"むずかしい",r:[30,36],act:4},
+ {id:"s7",t:"話の 言葉",lv:"むずかしい",r:[36,42],act:4},
+ {id:"m1",t:"まぜこぜ ①〜④",lv:"ふくしゅう",r:[0,24],n:6,act:4},{id:"m2",t:"まぜこぜ ⑤〜⑦",lv:"ふくしゅう",r:[24,42],n:6,act:4},
+ {id:"m3",t:"まぜこぜ ①〜⑦",lv:"ふくしゅう",r:[0,42],n:8,act:4},
+ {id:"s8",t:"人がらの 言葉",lv:"ふつう",r:[42,48],act:4,ch:2},
+ {id:"s9",t:"もやもやの 言葉",lv:"ふつう",r:[48,54],act:4,ch:2},
+ {id:"s10",t:"動きの 言葉 ①",lv:"ふつう",r:[54,60],act:4,ch:2},
+ {id:"s11",t:"動きの 言葉 ②",lv:"ふつう",r:[60,66],act:4,ch:2},
+ {id:"s12",t:"すごさの 言葉",lv:"ふつう",r:[66,72],act:4,ch:2},
+ {id:"s13",t:"ようすの 言葉 ②",lv:"ふつう",r:[72,78],act:4,ch:2},
+ {id:"s14",t:"たいどの 言葉",lv:"ふつう",r:[78,84],act:4,ch:2},
+ {id:"s15",t:"ようすの 言葉 ③",lv:"ふつう",r:[84,90],act:4,ch:2},
+ {id:"s16",t:"つなぎの 言葉",lv:"ふつう",r:[90,96],act:4,ch:2},
+ {id:"s17",t:"いいかげんと うそ",lv:"ふつう",r:[96,102],act:4,ch:2},
+ {id:"s18",t:"漢字の 言い回し ①",lv:"むずかしい",r:[102,108],act:4,ch:3},
+ {id:"s19",t:"漢字の 言い回し ②",lv:"むずかしい",r:[108,114],act:4,ch:3},
+ {id:"s20",t:"漢字の 言い回し ③",lv:"むずかしい",r:[114,120],act:4,ch:3},
+ {id:"s21",t:"差が つく 言葉 ①",lv:"むずかしい",r:[120,125],act:4,ch:3},
+ {id:"s22",t:"差が つく 言葉 ②",lv:"むずかしい",r:[125,130],act:4,ch:3},
+ {id:"m4",t:"まぜこぜ ⑧〜⑰",lv:"ふくしゅう",r:[42,102],n:8,act:4},{id:"m5",t:"まぜこぜ ⑱〜㉒",lv:"ふくしゅう",r:[102,130],n:8,act:4},
+ {id:"m6",t:"130語 ぜんぶ まぜこぜ",lv:"ちょうせん",r:[0,130],n:8,act:4}];
+/* 章：1＝①〜⑦ 2＝⑧〜⑰ 3＝⑱〜㉒ 4＝まぜこぜ */
+ST.forEach(function(s){if(!s.ch)s.ch=s.n?4:1;});
+/* いっしょに 出すと 例文や いみが どちらにも 合ってしまう 組（まぜこぜ・にがて では べつべつに 出す） */
+var NG = [["niwakani","omomuroni"],["annojou","niwakani"],["annojou","isasaka"],["annojou","orishimo"],["anagachi","yomoya"],["anbai","hiyori"],["tannenni","tsubusani"],["niwakani","orishimo"],["moppara","taezu"],["moppara","sashizume"],["nagori","omokage"],["omokage","tatazumai"],["annojou","itazurani"],["itazurani","taezu"],["tende","yomoya"],["iware","nagori"],["iware","omokage"],["moppara","tannenni"],["moppara","tsubusani"],["orishimo","tomosureba"],["annojou","tomosureba"],["iware","sube"]];
+/*DATA-END*/
+
+/* 有料版（○○-full.html）は 中身が 同じ プログラム。⑧からの 言葉は ここには 書かず、サーバーの パックから 受け取る */
+var ALL=130, PAID=!!document.querySelector('meta[name="game:paid"]');
+function ready(s){return s.r[1]<=W.length;}
+function applyPack(p){
+  if(!p||!Array.isArray(p.words)||W.length+p.words.length!==ALL||!p.words.every(function(x){return x&&typeof x.id==="string"&&typeof x.w==="string"&&Array.isArray(x.x);}))throw {error:"no_data"};
+  W=W.concat(p.words);(p.ng||[]).forEach(function(g){NG.push(g);});}
+
+/*CORE-START*/
+/* ===== 盤面のきまり（画面と 切りはなして 確かめられる） ===== */
+var Core=(function(){
+  var N=4,K=["w","m","e","s"];
+  function shuf(a,r){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(r()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
+  function pick(ids,n,r){var out=[];shuf(ids,r).forEach(function(i){if(out.length>=n)return;
+    if(out.some(function(o){return NG.some(function(p){return (p[0]===W[o].id&&p[1]===W[i].id)||(p[1]===W[o].id&&p[0]===W[i].id);});}))return;out.push(i);});return out;}
+  function create(ids,act,rnd){var S={wait:shuf(ids,rnd),act:[],pool:{},tiles:[],done:[],total:ids.length,moves:0,id:1,rnd:rnd,max:act};
+    while(S.act.length<Math.min(3,act))open(S);for(var i=0;i<6;i++)spawn(S);return S;}
+  function open(S){if(!S.wait.length)return;var c=S.wait.shift();S.act.push(c);S.pool[c]=shuf(K,S.rnd);}
+  function free(S){var u={},o=[];S.tiles.forEach(function(t){u[t.r*N+t.c]=1;});for(var i=0;i<N*N;i++)if(!u[i])o.push(i);return o;}
+  function spawn(S){var f=free(S);if(!f.length)return null;var bag=[];
+    S.act.forEach(function(c){var on=S.tiles.some(function(t){return t.g===c;});S.pool[c].forEach(function(){bag.push(c);if(!on)bag.push(c);});});
+    if(!bag.length){if(!S.wait.length)return null;open(S);return spawn(S);}   // 出せる タイルが なくなったら つぎの 言葉を 出す
+    var g=bag[Math.floor(S.rnd()*bag.length)],p=f[Math.floor(S.rnd()*f.length)];
+    var t={id:S.id++,g:g,k:[S.pool[g].pop()],r:Math.floor(p/N),c:p%N};S.tiles.push(t);return t;}
+  /* 1回 はしまで すべらせる。同じ 言葉の タイルどうしは 合体。4まい そろうと done */
+  function pass(tiles,d){var ch=false,mg=[],keep=[],fin=[];
+    for(var l=0;l<N;l++){var line=tiles.filter(function(t){return (d%2?t.r:t.c)===l;}).sort(function(a,b){var x=d%2?a.c-b.c:a.r-b.r;return d===0||d===3?x:-x;});
+      var out=[];line.forEach(function(t){var b=out[out.length-1];
+        if(b&&b.g===t.g&&b.k.length<4){b.k=b.k.concat(t.k);mg.push({into:b.id,from:t.id,g:t.g});ch=true;t.goto=b;}else out.push(t);});
+      out.forEach(function(t,i){var p=(d===0||d===3)?i:N-1-i,r=d%2?l:p,c=d%2?p:l;if(t.r!==r||t.c!==c){ch=true;t.r=r;t.c=c;}(t.k.length>=4?fin:keep).push(t);});}
+    return{changed:ch,merges:mg,fin:fin,keep:keep};}
+  function clone(ts){return ts.map(function(t){return{id:t.id,g:t.g,k:t.k.slice(),r:t.r,c:t.c};});}
+  function finish(S,fin){fin.forEach(function(t){S.done.push(t.g);S.act.splice(S.act.indexOf(t.g),1);delete S.pool[t.g];
+      open(S);if(S.done.length>=2&&S.act.length<S.max)open(S);});}
+  function canMove(S){return[0,1,2,3].some(function(d){return pass(clone(S.tiles),d).changed;});}
+  function canMerge(S){return[0,1,2,3].some(function(d){return pass(clone(S.tiles),d).merges.length;});}
+  /* まぜる：かならず 1回は 合体できる ならびに する */
+  function mix(S){for(var n=0;n<300;n++){var p=[];for(var i=0;i<N*N;i++)p.push(i);p=shuf(p,S.rnd);S.tiles.forEach(function(t,i){t.r=Math.floor(p[i]/N);t.c=p[i]%N;});if(canMerge(S))return true;}return false;}
+  function pairable(S){var c={};return S.tiles.some(function(t){if(c[t.g])return true;c[t.g]=1;return false;});}
+  /* もう 新しい タイルが 出ないとき、3手 先まで 見ても 合体できないなら true（たとえば さいごの 2まいが ななめに はなれた） */
+  function lost(S){if(S.wait.length||S.act.some(function(c){return S.pool[c].length;}))return false;
+    return !(function dig(ts,n){for(var d=0;d<4;d++){var p=pass(clone(ts),d);if(p.merges.length)return true;if(n>1&&p.changed&&dig(p.keep,n-1))return true;}return false;})(S.tiles,3);}
+  return{lost:lost,create:create,spawn:spawn,pass:pass,finish:finish,canMove:canMove,canMerge:canMerge,mix:mix,pairable:pairable,pick:pick,shuf:shuf};
+})();
+/*CORE-END*/
+
+(function(){
+"use strict";
+var $=function(i){return document.getElementById(i);},V=$("view"),KEY="manabi_kotonoha_slide_v1";
+var save={star:{},best:{},ok:{},weak:{},sound:true,ch:1};
+try{var o=JSON.parse(localStorage.getItem(KEY));if(o&&typeof o==="object")for(var k in save)if(typeof o[k]===typeof save[k]&&o[k]!==null)save[k]=o[k];}catch(e){}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(save));}catch(e){}}
+function track(n,p){try{if(window.mnTrack)mnTrack(n,p);}catch(e){}}
+var COL=["#1f7a68","#b5482f","#3565b0","#8a4aa0","#8a6a12","#b23a6b","#4d7a22","#2c7f96"];
+var ac=null;function beep(f,d){if(!save.sound)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();d=d||.08;f.forEach(function(q,i){var o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*d;o.type="triangle";o.frequency.value=q;o.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.14,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d+.07);o.start(t);o.stop(t+d+.09);});}catch(e){}}
+var rb=function(s){return s.replace(/\{([^|{}]+)\|([^{}]+)\}/g,"<ruby>$1<rt>$2</rt></ruby>");};
+var plain=function(s){return s.replace(/\{([^|{}]+)\|([^{}]+)\}/g,"$1");};
+var hl=function(s){return rb(s.replace(/【(.+?)】/,'<b class="hl">$1</b>'));};
+var bk=function(s,a){return rb(s.replace("＿",'<b class="bk">'+(a||"？")+"</b>"));};
+var short=function(x){return x.f||plain(x.w);};
+var G=null,ses=0;            // ses：画面が 変わったら 前の タイマーを むこうにする
+function show(html,back){ses++;V.innerHTML=html;$("back").classList.toggle("hide",!back);window.scrollTo(0,0);}
+function star(n){return"★★★".slice(0,n)+"<i>"+"★★★".slice(n)+"</i>";}
+function mastered(){return W.filter(function(x){return save.ok[x.id]&&!save.weak[x.id];}).length;}
+function weakIds(){return W.map(function(x,i){return i;}).filter(function(i){return save.weak[W[i].id];});}
+function rank(n){return n>=ALL?"言葉の 大名人":n>=90?"言葉の 名人":n>=50?"言葉の 達人":n>=12?"言葉つかい":"言葉 見習い";}
+
+function home(){G=null;if(!(save.ch>=1&&save.ch<=4))save.ch=1;var n=mastered(),wk=weakIds();
+  var h='<p class="lead">「おもむろに」「あながち」… 物語や 説明文に出る むずかしい言葉を、ぶつけて おぼえよう！</p>'
+  +'<button class="rank" id="zk"><span class="r"><b>'+rank(n)+'</b><small>おぼえた 言葉 '+n+" / "+W.length+'</small></span><span class="go">📖 ずかん ›</span></button>'
+  +'<div class="how">① <b>であう</b>：場面の 文から 意味を 考える<br>② <b>スライド</b>：同じ 言葉の「言葉・いみ・例文・にた言葉」を ぶつけて 合体。<b>4まい</b> そろうと 消える<br>③ <b>おさらい</b>：新しい 文に 合う 言葉を えらぶ</div><div class="list">';
+  if(wk.length)h+='<button class="sb weak" data-s="weak"><span class="n">👻</span><span class="t">にがてな 言葉<small>まちがえた 言葉 '+wk.length+"こ。正解すると いなくなる</small></span></button>";
+  h+='<div class="tabs">'+["①〜⑦","⑧〜⑰","⑱〜㉒","まぜこぜ"].map(function(t,i){var c=ST.filter(function(s){return s.ch===i+1;}),d=c.filter(function(s){return save.star[s.id];}).length;return'<button data-c="'+(i+1)+'"'+(save.ch===i+1?' class="on" aria-pressed="true"':"")+">"+t+"<small>"+d+"/"+c.length+"</small></button>";}).join("")+"</div>";
+  ST.forEach(function(s,i){if(s.ch!==save.ch)return;if(!ready(s)){h+='<a class="sb lock" href="kotonoha-slide-full.html"><span class="n">'+(s.n?"🌀":s.id.slice(1))+'</span><span class="t">'+s.t+"<small>"+s.lv+"｜"+(s.n?"毎回 変わる "+s.n+"こ":"言葉 "+(s.r[1]-s.r[0])+"こ")+'｜有料版</small></span><span class="st">🔒</span></a>';return;}
+    var st=save.star[s.id]||0,ex=s.n?"ぜんぶの 中から "+s.n+"こ。毎回 変わる":W.slice(s.r[0],s.r[1]).map(function(x){return plain(x.w);}).join("・");
+    h+='<button class="sb" data-s="'+s.id+'"><span class="n">'+(s.n?"🌀":s.id.slice(1))+'</span><span class="t">'+s.t+"<small>"+s.lv+"｜"+ex+'</small></span><span class="st">'+star(st)+(save.best[s.id]?"<small>"+save.best[s.id]+"手</small>":"")+"</span></button>";});
+  h+="</div>";if(W.length<ALL)h+='<a class="paid" href="kotonoha-slide-full.html">🔓 有料版は 全'+ST.length+"ステージ・"+ALL+"語<small>🔒 の "+ST.filter(function(s){return !ready(s);}).length+"ステージも あそべます</small></a>";
+  show(h,false);
+  V.querySelectorAll("button.sb").forEach(function(b){b.onclick=function(){begin(b.dataset.s);};});$("zk").onclick=zukan;
+  V.querySelectorAll(".tabs button").forEach(function(b){b.onclick=function(){save.ch=+b.dataset.c;persist();var y=window.scrollY;home();window.scrollTo(0,y);};});}
+
+var deep=false;
+function enter(){if(!deep){deep=true;try{history.pushState({kotonoha:1},"");}catch(e){deep=false;}}}
+function goHome(){if(deep){deep=false;history.back();}home();}
+function begin(id){enter();var s=ST.filter(function(z){return z.id===id;})[0];if(s){save.ch=s.ch;persist();}var ids,rng=[];
+  if(id==="weak"){ids=Core.pick(weakIds(),6,Math.random);
+    /* 3こ より 少ないときは ほかの 言葉を 足して 遊べるように する */
+    if(ids.length<3){var all=Core.shuf(W.map(function(_,i){return i;}),Math.random);
+      all.forEach(function(i){if(ids.length<3&&ids.indexOf(i)<0&&Core.pick(ids.concat(i),9,Math.random).length===ids.length+1)ids.push(i);});}
+    s={id:"weak",t:"にがてな 言葉",act:3};}
+  else{for(var i=s.r[0];i<s.r[1];i++)rng.push(i);ids=s.n?Core.pick(rng,s.n,Math.random):rng;}
+  G={s:s,ids:ids};track("level_start",{level_name:s.t.replace(/ /g,"")});meet(0);}
+
+/* ---------- ① であう ---------- */
+function meet(i){if(i>=G.ids.length)return slide();var x=W[G.ids[i]],ops=Core.shuf([[x.ok,1],[x.ng,0]],Math.random);
+  show('<div class="prog">'+G.ids.map(function(_,j){return"<i"+(j<=i?' class="on"':"")+"></i>";}).join("")+'</div><div class="panel"><p class="sub">① であう　'+(i+1)+" / "+G.ids.length+'</p><div class="ic">'+x.ic+'</div><p class="sc">'+hl(x.sc)+'</p><p class="ask">「'+rb(x.w)+'」は どんな 意味だと 思う？</p><div class="cho">'
+  +ops.map(function(p,j){return'<button data-j="'+j+'">'+rb(p[0])+"</button>";}).join("")+'</div><div id="ex"></div></div><div class="row"><button class="btn sm" id="sk">ぜんぶ 知っている → スライドへ</button></div>',true);
+  $("sk").onclick=slide;
+  V.querySelectorAll(".cho button").forEach(function(b){b.onclick=function(){var ok=ops[b.dataset.j][1];V.querySelectorAll(".cho button").forEach(function(c){c.disabled=true;if(ops[c.dataset.j][1])c.classList.add("ok");});
+    if(!ok)b.classList.add("ng");beep(ok?[660,880]:[300,240]);
+    $("ex").innerHTML='<div class="exp"><span class="h">'+(ok?"⭕ そのとおり！":"💡 おぼえる チャンス！")+"　"+rb(x.w)+"</span><br>"+rb(x.full)+(x.n?'<span class="nt">⚠️ '+rb(x.n)+"</span>":"")+'</div><div class="row"><button class="btn main" id="nx">'+(i+1<G.ids.length?"つぎの 言葉":"スライドへ！")+"</button></div>";
+    $("nx").onclick=function(){meet(i+1);};$("nx").scrollIntoView({block:"nearest"});};});}
+
+/* ---------- ② スライド ---------- */
+var LAB={w:"言葉",m:"いみ",e:"例文",s:"にた言葉"};
+function slide(){G.S=Core.create(G.ids,G.s.act,Math.random);G.busy=false;G.q=null;G.dry=0;G.el={};G.hints=0;
+  show('<div class="hud"><span class="a">② '+G.s.t+'</span><span>のこり <b id="lf"></b> 語</span><span><b id="mv">0</b> 手</span></div><div class="words" id="wd"></div>'
+  +'<div class="legend"><span style="background:var(--w)">言葉</span><span style="background:var(--m)">いみ</span><span style="background:var(--e)">例文</span><span style="background:var(--s)">にた言葉</span></div>'
+  +'<div class="bw"><div id="board"><div class="bg">'+"<i></i>".repeat(16)+'</div></div><div id="chain"></div></div>'
+  +'<div class="got" id="got">上下左右に スワイプ！ 同じ 言葉の なかまを ぶつけよう。<small>わからない タイルは <b>タップ</b>すると ヒントが 出るよ。</small></div>'
+  +'<div class="row"><button class="btn sm" id="mx">🔀 まぜる（+2手）</button><button class="btn sm" id="rt">さいしょから</button></div><button id="btnTest" style="display:block">🛠 テスト（おさらいへ）</button>',true);
+  G.S.tiles.forEach(function(t){make(t);});hud();
+  $("mx").onclick=function(){if(G.busy)return;if(!Core.pairable(G.S)){msg("いまは ペアが ないよ。スライドして 新しい タイルを 出そう。");if(Core.canMove(G.S))return;}Core.mix(G.S);G.S.moves+=2;G.dry=0;$("mx").classList.remove("glow");G.S.tiles.forEach(place);unhint();beep([400,500,400]);hud();};
+  $("rt").onclick=function(){var b=this;if(b.dataset.k)return slide();b.dataset.k=1;b.textContent="もう一度 おすと さいしょから";b.classList.add("glow");var me=ses;setTimeout(function(){if(me!==ses)return;b.dataset.k="";b.textContent="さいしょから";b.classList.remove("glow");},3000);};$("btnTest").onclick=function(){review();};
+  var b=$("board"),st=null;
+  b.onpointerdown=function(e){st=[e.clientX,e.clientY];try{b.setPointerCapture(e.pointerId);}catch(x){}};
+  b.onpointerup=function(e){if(!st)return;var dx=e.clientX-st[0],dy=e.clientY-st[1],p=st;st=null;
+    if(Math.max(Math.abs(dx),Math.abs(dy))<18){var R=b.getBoundingClientRect();tap(Math.floor((p[1]-R.top)/R.height*4),Math.floor((p[0]-R.left)/R.width*4));return;}
+    go(Math.abs(dx)>Math.abs(dy)?(dx>0?1:3):(dy>0?2:0));};
+  b.onpointercancel=function(){st=null;};}
+function hud(){$("lf").textContent=G.S.total-G.S.done.length;$("mv").textContent=G.S.moves;$("wd").innerHTML=G.S.wait.concat(G.S.act,G.S.done).map(function(_,i){return"<i"+(i<G.S.done.length?' class="on"':"")+"></i>";}).join("");}
+function col(g){return COL[G.ids.indexOf(g)%COL.length];}
+function face(t){var x=W[t.g],s,k=t.k[0];
+  if(t.k.length>1){s=short(x);return'<div style="font-size:'+size(s)+'px">'+s.split(" ").map(sp).join("")+'</div><div class="pp">'+"●".repeat(t.k.length)+"<i>"+"●".repeat(4-t.k.length)+"</i></div>";}
+  s=k==="w"?short(x):x[k];
+  return'<div style="font-size:'+size(plain(s))+'px">'+s.split(" ").map(sp).join("")+"</div>";}
+function sp(p){return"<span>"+bk(p)+"</span>";}
+function size(s){var n=s.replace(/ /g,"").length,m=Math.max.apply(null,s.split(" ").map(function(p){return p.length;})),f=n<=4?18:n<=6?16:n<=9?14:12.5;return Math.max(11.5,Math.min(f,m>4?72/Math.min(m,6):f));}
+function make(t,cls){var d=document.createElement("div");d.className="tile k-"+t.k[0]+(cls?" "+cls:"");d.dataset.id=t.id;$("board").appendChild(d);G.el[t.id]=d;d.innerHTML='<div class="face">'+face(t)+"</div>";place(t);}
+function place(t){G.el[t.id].style.transform="translate("+t.c*100+"%,"+t.r*100+"%)";}
+function unhint(){V.querySelectorAll(".hint").forEach(function(e){e.classList.remove("hint");});}
+function msg(h){$("got").innerHTML=h;}
+function tap(r,c){if(G.busy)return;var t=G.S.tiles.filter(function(z){return z.r===r&&z.c===c;})[0];unhint();if(!t)return;var x=W[t.g];G.hints++;
+  G.S.tiles.forEach(function(z){if(z.g===t.g)G.el[z.id].classList.add("hint");});
+  msg('<b class="nm" style="background:'+col(t.g)+'">'+rb(x.w)+"</b>の なかま！（"+t.k.map(function(k){return LAB[k];}).join("・")+"）<small>いみ："+rb(x.m)+"</small>");beep([520]);}
+var wait=function(ms){return new Promise(function(r){setTimeout(r,ms);});};
+async function go(d){
+  if(!G||!G.S||!$("board"))return;if(G.busy){G.q=d;return;}
+  G.busy=true;var me=ses,S=G.S,moved=false,mg=0,fin=[];unhint();
+  for(var n=0;n<6;n++){
+    var r=Core.pass(S.tiles,d);if(!r.changed)break;moved=true;mg+=r.merges.length;
+    S.tiles.forEach(function(t){var z=t;while(z.goto)z=z.goto;G.el[t.id].style.transform="translate("+z.c*100+"%,"+z.r*100+"%)";});
+    await wait(125);if(me!==ses)return;
+    var by={};r.merges.forEach(function(m){G.el[m.from].remove();delete G.el[m.from];by[m.into]=1;});
+    r.keep.concat(r.fin).forEach(function(t){if(by[t.id]){var e=G.el[t.id];e.className="tile mg pop";e.style.setProperty("--c",col(t.g));e.innerHTML='<div class="face">'+face(t)+"</div>";}});
+    S.tiles=r.keep;
+    if(r.merges.length){var last=W[r.merges[r.merges.length-1].g];beep([480+mg*70]);if(!r.fin.length&&!fin.length)msg('<b class="nm" style="background:'+col(r.merges[r.merges.length-1].g)+'">'+rb(last.w)+"</b><small>いみ："+rb(last.m)+"</small>");}
+    if(!r.fin.length)break;
+    r.fin.forEach(function(t){fin.push(t.g);var e=G.el[t.id];e.classList.add("done");delete G.el[t.id];setTimeout(function(){e.remove();},560);});
+    Core.finish(S,r.fin);await wait(140);if(me!==ses)return;
+  }
+  if(!moved){$("board").classList.remove("shake");void $("board").offsetWidth;$("board").classList.add("shake");
+    if(!Core.canMove(S)){msg("もう 動かせない！ <b>🔀 まぜる</b>を おして つづけよう。");$("mx").classList.add("glow");}
+    G.busy=false;G.q=null;return;}
+  S.moves++;G.dry=mg?0:G.dry+1;
+  if(fin.length){var x=W[fin[fin.length-1]];msg('<b class="nm" style="background:'+col(fin[fin.length-1])+'">'+rb(x.w)+"</b>"+rb(x.full)+"<small>例："+bk(x.e,short(x).replace(/ /g,"")).replace(/ /g,"")+"</small>");beep([523,659,784,1047],.07);}
+  var c=fin.length>1?"ダブル そろい！":mg>1?mg+"れんさ！":fin.length?"そろった！":"";if(c)$("chain").innerHTML="<div>"+c+"</div>";
+  hud();
+  if(S.done.length>=S.total){track("answer_question",{question:"スライド："+G.s.t,correct:true});await wait(900);if(me===ses)review();return;}
+  for(var j=0;j<(S.tiles.length<4?2:1);j++){var t=Core.spawn(S);if(t)make(t,"new");}
+  if(Core.lost(S)&&Core.mix(S)){await wait(160);if(me!==ses)return;S.tiles.forEach(place);G.dry=0;msg("🌬️ のこりの タイルが 近くに あつまった！<small>あと すこし。</small>");}
+  if(!Core.canMove(S)||G.dry>=5){$("mx").classList.add("glow");if(!Core.canMove(S))msg("ばんめんが いっぱい！ <b>🔀 まぜる</b>を おして つづけよう。");else msg("こまったら、タイルを <b>タップ</b>して なかまを さがそう。<small>🔀 まぜる でも いいよ。</small>");}else $("mx").classList.remove("glow");
+  G.busy=false;if(G.q!==null){var q=G.q;G.q=null;go(q);}
+}
+document.addEventListener("keydown",function(e){var d={ArrowUp:0,ArrowRight:1,ArrowDown:2,ArrowLeft:3}[e.key];if(d!==undefined&&$("board")){e.preventDefault();go(d);}});
+
+/* ---------- ③ おさらい ---------- */
+function review(){G.S&&(G.moves=G.S.moves);G.S=null;G.list=Core.shuf(G.ids,Math.random).map(function(i){return{i:i};});G.miss=0;G.res=[];ask(0);}
+function ask(n){if(n>=G.list.length)return clear();var it=G.list[n],x=W[it.i],ops=Core.shuf([x.a].concat(x.x),Math.random);
+  show('<div class="prog">'+G.ids.map(function(_,j){return"<i"+(j<G.res.length?(G.res[j]?' class="on"':' class="ng"'):"")+"></i>";}).join("")+'</div><div class="panel"><p class="sub">③ おさらい　'+(it.re?"👻 もう一度":(n+1)+" / "+G.ids.length)+'</p><p class="sc">'+bk(x.q)+'</p><p class="ask">？に 合う 言葉は？</p><div class="cho two">'+ops.map(function(p){return"<button>"+p+"</button>";}).join("")+'</div><div id="ex"></div></div>',true);
+  V.querySelectorAll(".cho button").forEach(function(b){b.onclick=function(){var ok=b.textContent===x.a;V.querySelectorAll(".cho button").forEach(function(c){c.disabled=true;if(c.textContent===x.a)c.classList.add("ok");});if(!ok)b.classList.add("ng");beep(ok?[660,880]:[300,240]);
+    track("answer_question",{question:plain(x.q).replace("＿","（　）"),correct:ok});
+    if(!it.re){G.res.push(ok);if(ok){save.ok[x.id]=1;delete save.weak[x.id];}else{G.miss++;save.weak[x.id]=1;G.list.push({i:it.i,re:1});}persist();}
+    $("ex").innerHTML='<div class="exp"><span class="h">'+(ok?"⭕ 正解！":"❌ 正解は「"+x.a+"」")+"</span><br><b>"+rb(x.w)+"</b>："+rb(x.full)+(x.n?'<span class="nt">⚠️ '+rb(x.n)+"</span>":"")+'</div><div class="row"><button class="btn main" id="nx">つぎへ</button></div>';
+    $("nx").onclick=function(){ask(n+1);};$("nx").scrollIntoView({block:"nearest"});};});}
+function clear(){var s=G.s,st=G.miss===0?3:G.miss===1?2:1,tot=G.ids.length,old=save.best[s.id],nw=false;
+  if(s.id!=="weak"){save.star[s.id]=Math.max(save.star[s.id]||0,st);if(!old||G.moves<old){save.best[s.id]=G.moves;nw=!!old;}persist();}
+  track("level_end",{level_name:s.t.replace(/ /g,""),score:tot-G.miss,total:tot});beep([523,659,784,1047,1319],.09);
+  var i=ST.indexOf(s),nx=ST.slice(i+1).filter(ready)[0],n=mastered(),pay=i>=0&&W.length<ALL&&ST[i+1]&&!ready(ST[i+1]);
+  show('<div class="panel"><p class="sub c">'+s.t+'</p><div class="big">クリア！</div><div class="stars">'+star(st)+'</div><p class="c">おさらい '+(tot-G.miss)+" / "+tot+" 正解　スライド "+G.moves+" 手"+(nw?" 🎉新記録":"")+'</p><p class="sub c">'+rank(n)+"（おぼえた 言葉 "+n+" / "+W.length+"）"+(st<3?"<br>まちがいが 0こなら ★3つ":"")+'</p><div class="row">'+(s.id==="weak"&&!weakIds().length?"":'<button class="btn" id="ag">もう1回</button>')+(i>=0&&nx?'<button class="btn main" id="nx">つぎの ステージ</button>':"")+'</div><div class="row"><button class="btn sm" id="hm">ステージ一覧</button></div>'+(pay?'<a class="paid" href="kotonoha-slide-full.html">🔒 ⑧からの ステージは 有料版で あそべます</a>':"")+'</div>',true);
+  if($("ag"))$("ag").onclick=function(){begin(s.id);};if($("nx"))$("nx").onclick=function(){begin(nx.id);};$("hm").onclick=goHome;}
+
+/* ---------- ずかん ---------- */
+function zukan(){enter();show('<div class="panel zd" id="zd"><p class="sub">言葉を タップすると 意味が 出るよ。金色は おさらいで 正解した 言葉。</p></div><div class="zg" style="margin-top:10px">'+W.map(function(x,i){return (ST.filter(function(s){return !s.n&&s.r[0]===i;}).map(function(s){return'<b class="zh">'+s.id.slice(1)+" "+s.t+"</b>";})[0]||"")+'<button data-i="'+i+'" class="'+(save.weak[x.id]?"":save.ok[x.id]?"ms":"no")+'">'+(save.weak[x.id]?"👻 ":"")+plain(x.w)+"</button>";}).join("")+"</div>",true);
+  V.querySelectorAll(".zg button").forEach(function(b){b.onclick=function(){var x=W[b.dataset.i];$("zd").innerHTML='<div class="big">'+x.ic+" "+rb(x.w)+'</div><p style="line-height:1.8;font-size:14.5px;margin:8px 0">'+rb(x.full)+'</p><p class="sub" style="line-height:1.8">例：'+hl(x.sc)+"<br>にた言葉："+rb(x.s)+"</p>"+(x.n?'<div class="exp"><span class="nt">⚠️ '+rb(x.n)+"</span></div>":"");};});}
+function sd(){$("snd").textContent=save.sound?"🔊":"🔇";}
+$("snd").onclick=function(){save.sound=!save.sound;persist();sd();beep([660]);};sd();$("back").onclick=goHome;
+/* スマホの「戻る」でも ステージ一覧に もどれるように する */
+window.addEventListener("popstate",function(){if($("lockBox"))return;deep=false;home();});
+/* ---------- 有料版：利用コードを 確かめて、パックを 受け取ってから 始める ---------- */
+function lockScreen(err){show('<div class="panel"><div class="big">ことのはスライド</div><div id="lockBox" style="margin-top:12px;font-size:15px"></div></div>',false);
+  if(!window.mnAccess){$("lockBox").textContent="有料版は、サイトの 上で ひらいて ください。";return;}
+  mnAccess.lock($("lockBox"),{game:"kotonoha-slide",err:err,free:"kotonoha-slide.html",onOpen:function(){return mnAccess.load("kotonoha-slide").then(function(p){applyPack(p);home();});}});}
+if(PAID){show('<div class="panel c">よみこみ中…</div>',false);(window.mnAccess?mnAccess.load("kotonoha-slide"):Promise.reject({error:"net"})).then(function(p){applyPack(p);home();}).catch(lockScreen);}
+else home();
+})();
+</script>
+</body>
+</html>
